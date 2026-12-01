@@ -22,7 +22,7 @@ double WeightedMeasure::computeIncChangeOp(uint peg, uint oldHole, uint newHole,
         if (G2->hasSelfLoop(newHole))
             diff += getEdgeScore(G1->getEdgeWeight(peg, peg), G2->getEdgeWeight(newHole, newHole));
     }
-    for (const auto& nbr : *(G1->getAdjList(peg))) if (nbr != peg) {
+    for (uint nbr : G1->adjSpan(peg)) if (nbr != peg) {
         if (G2->hasEdge(oldHole, A[nbr]))
             diff -= getEdgeScore(G1->getEdgeWeight(peg, nbr), G2->getEdgeWeight(oldHole, A[nbr]));
         if (G2->hasEdge(newHole, A[nbr]))
@@ -46,7 +46,7 @@ double WeightedMeasure::computeIncSwapOp(uint peg1, uint peg2, uint hole1, uint 
         if (G2->hasSelfLoop(hole2))
             diff += getEdgeScore(p1s, G2->getEdgeWeight(hole2, hole2));
     }
-    for (const auto& nbr : *(G1->getAdjList(peg1))) if (nbr != peg1) {
+    for (uint nbr : G1->adjSpan(peg1)) if (nbr != peg1) {
         uint nbrHole = (nbr == peg2) ? hole2 : A[nbr];
         uint newNbrHole = (nbr == peg2) ? hole1 : A[nbr];
         if (G2->hasEdge(hole1, nbrHole))
@@ -70,7 +70,7 @@ double WeightedMeasure::computeIncSwapOp(uint peg1, uint peg2, uint hole1, uint 
         if (G2->hasSelfLoop(hole1))
             diff += getEdgeScore(p2s, G2->getEdgeWeight(hole1, hole1));
     }
-    for (const auto& nbr : *(G1->getAdjList(peg2))) if (nbr != peg2) {
+    for (uint nbr : G1->adjSpan(peg2)) if (nbr != peg2) {
         uint nbrHole = (nbr == peg1) ? hole1 : A[nbr];
         uint newNbrHole = (nbr == peg1) ? hole2 : A[nbr];
         if (G2->hasEdge(hole2, nbrHole))

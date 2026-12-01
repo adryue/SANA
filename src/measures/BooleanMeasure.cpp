@@ -20,7 +20,7 @@ int BooleanMeasure::computeIncChangeOp(uint peg, uint oldHole, uint newHole, con
         if (G2->hasSelfLoop(oldHole)) res -= G2->getEdgeWeight(oldHole, oldHole);
         if (G2->hasSelfLoop(newHole)) res += G2->getEdgeWeight(newHole, newHole);
     }
-    for (const auto& nbr : *(G1->getAdjList(peg))) if (nbr != peg) {
+    for (uint nbr : G1->adjSpan(peg)) if (nbr != peg) {
         res -= G2->getEdgeWeight(oldHole, A[nbr]);
         res += G2->getEdgeWeight(newHole, A[nbr]);
     }
@@ -41,7 +41,7 @@ int BooleanMeasure::computeIncSwapOp(uint peg1, uint peg2, uint hole1, uint hole
         if (G2->hasSelfLoop(hole1)) res -= G2->getEdgeWeight(hole1, hole1);
         if (G2->hasSelfLoop(hole2)) res += G2->getEdgeWeight(hole2, hole2);
     }
-    for (const auto& nbr : *(G1->getAdjList(peg1))) if (nbr != peg1) {
+    for (uint nbr : G1->adjSpan(peg1)) if (nbr != peg1) {
         res -= G2->getEdgeWeight(hole1, A[nbr]);
         res += G2->getEdgeWeight(hole2, A[nbr]);
     }
@@ -54,7 +54,7 @@ int BooleanMeasure::computeIncSwapOp(uint peg1, uint peg2, uint hole1, uint hole
         if (G2->hasSelfLoop(hole2)) res -= G2->getEdgeWeight(hole2, hole2);
         if (G2->hasSelfLoop(hole1)) res += G2->getEdgeWeight(hole1, hole1);
     }
-    for (const auto& nbr : *(G1->getAdjList(peg2))) if (nbr != peg2) {
+    for (uint nbr : G1->adjSpan(peg2)) if (nbr != peg2) {
         res -= G2->getEdgeWeight(hole2, A[nbr]);
         res += G2->getEdgeWeight(hole1, A[nbr]);
     }

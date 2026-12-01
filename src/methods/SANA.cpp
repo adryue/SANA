@@ -344,10 +344,10 @@ void SANA::initDataStructures() {
     }
 
     if (needAligEdges or needSec) aligEdges = alig.computeNumAlignedEdges(*G1, *G2);
-    if (needEd) edSum = ((EdgeDifference*) MC->getMeasure("ed"))->eval(alig);
-    if (needEr) erSum = ((EdgeRatio*) MC->getMeasure("er"))->eval(alig);
-    if (needEgm) egmSum = ((EdgeGeoMean*) MC->getMeasure("egm"))->eval(alig);
-    if (needEmin) eminSum = ((EdgeMin*    ) MC->getMeasure("emin"))->eval(alig);
+    if (needEd) edSum = edMeasurePtr->eval(alig);
+    if (needEr) erSum = erMeasurePtr->eval(alig);
+    if (needEgm) egmSum = egmMeasurePtr->eval(alig);
+    if (needEmin) eminSum = eminMeasurePtr->eval(alig);
     if (needSquaredAligEdges) squaredAligEdges =
             ((SquaredEdgeScore*) MC->getMeasure("ses"))->numSquaredAlignedEdges(alig);
     if (needExposedEdges) EdgeExposure::numer =
@@ -2079,13 +2079,13 @@ int SANA::MS3IncChangeOp(uint peg, uint oldHole, uint newHole) {
 	    case MultiS3::ms3_var_dem:
 	    {
             int oldEdgeWeights = 0;
-            for ( uint nbr : *(G2->getAdjList(oldHole))) {
+            for (uint nbr : G2->adjSpan(oldHole)) {
                 if (A_[nbr] != n1){
                     oldEdgeWeights += G2->getEdgeWeight(oldHole, nbr);
                 }
             }
             int newEdgeWeights = 0;
-            for ( uint nbr : *(G2->getAdjList(newHole))) {
+            for (uint nbr : G2->adjSpan(newHole)) {
                 if (A_[nbr] != n1 and nbr != oldHole) {
                     newEdgeWeights += G2->getEdgeWeight(newHole, nbr);
                 }

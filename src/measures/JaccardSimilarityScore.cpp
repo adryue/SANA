@@ -22,7 +22,7 @@ vector<uint> affectedNodesChange(const Graph* G1, uint peg) {
     if (G1->isDirected()) {
         for (uint nbr : *(G1->getInjList(peg))) addAffectedNode(affectedNodes, seen, nbr);
     } else {
-        for (uint nbr : *(G1->getAdjList(peg))) addAffectedNode(affectedNodes, seen, nbr);
+        for (uint nbr : G1->adjSpan(peg)) addAffectedNode(affectedNodes, seen, nbr);
     }
     return affectedNodes;
 }
@@ -36,8 +36,8 @@ vector<uint> affectedNodesSwap(const Graph* G1, uint peg1, uint peg2) {
         for (uint nbr : *(G1->getInjList(peg1))) addAffectedNode(affectedNodes, seen, nbr);
         for (uint nbr : *(G1->getInjList(peg2))) addAffectedNode(affectedNodes, seen, nbr);
     } else {
-        for (uint nbr : *(G1->getAdjList(peg1))) addAffectedNode(affectedNodes, seen, nbr);
-        for (uint nbr : *(G1->getAdjList(peg2))) addAffectedNode(affectedNodes, seen, nbr);
+        for (uint nbr : G1->adjSpan(peg1)) addAffectedNode(affectedNodes, seen, nbr);
+        for (uint nbr : G1->adjSpan(peg2)) addAffectedNode(affectedNodes, seen, nbr);
     }
     return affectedNodes;
 }
@@ -45,7 +45,7 @@ vector<uint> affectedNodesSwap(const Graph* G1, uint peg1, uint peg2) {
 template<typename HoleFn>
 uint alignedEdgesAtNode(const Graph* G1, const Graph* G2, uint node, const HoleFn& holeOf) {
     uint alignedEdges = 0;
-    for (uint nbr : *(G1->getAdjList(node))) alignedEdges += G2->getEdgeWeight(holeOf(node), holeOf(nbr));
+    for (uint nbr : G1->adjSpan(node)) alignedEdges += G2->getEdgeWeight(holeOf(node), holeOf(nbr));
     return alignedEdges;
 }
 }
@@ -70,7 +70,7 @@ vector<uint> JaccardSimilarityScore::getAlignedByNode(const Graph *G1, const Gra
         // dont need to check if i is aligned because g1 is smaller and always will be alinged
         uint iAlignedTo = A[i]; //find the node i is mapped to
         uint iAlignedEdges = 0;
-        for (uint nbr : *(G1->getAdjList(i))) {
+        for (uint nbr : G1->adjSpan(i)) {
             uint neighbourAlignedTo = A[nbr];
             iAlignedEdges += G2->getEdgeWeight(iAlignedTo, neighbourAlignedTo);
         }
