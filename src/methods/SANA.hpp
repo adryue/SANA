@@ -147,7 +147,7 @@ private:
     //initializes the data structures specific to the starting alignment
     //if startA is empty, a random alignment is used
     void initDataStructures();
-    vector<uint> A, A_; // A_ is the inverse alignment of A
+    Alignment A, A_; // A_ is the inverse alignment of A -- Alignment is internally a vector<uint>
     vector<bool> assignedNodesG2;
 
     bool isHappyPeg (const uint peg ) { return alignment.isHappy(peg, A[peg]); }

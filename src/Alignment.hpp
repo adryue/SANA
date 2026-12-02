@@ -60,6 +60,14 @@ public:
     uint& back();
     void compose(const Alignment& other);
 
+    //Iterators
+    vector<uint>::iterator begin() { return A.begin(); }
+    vector<uint>::iterator end()   { return A.end(); }
+    vector<uint>::const_iterator begin() const { return A.begin(); }
+    vector<uint>::const_iterator end()   const { return A.end(); }
+    vector<uint>::const_iterator cbegin() const { return A.cbegin(); }
+    vector<uint>::const_iterator cend() const { return A.cend(); }
+
     uint computeNumAlignedEdges(const Graph& G1, const Graph& G2) const;
 
     bool isCorrectlyDefined(const Graph& G1, const Graph& G2);
